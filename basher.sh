@@ -1,5 +1,9 @@
 #!/bin/bash
+source sub/text_utils.sh
+
 clear
+
+
 title='
       :::::::::      :::      ::::::::  :::    ::: :::::::::: :::::::::
      :+:    :+:   :+: :+:   :+:    :+: :+:    :+: :+:        :+:    :+:
@@ -10,16 +14,13 @@ title='
 #########  ###     ###  ########  ###    ### ########## ###    ###
 '
 
-#Tile animation
+# Tile animation
 
 title_forhead='      :::::::::      :::      ::::::::  :::    ::: :::::::::: :::::::::'
 title_leng=$(( ${#title_forhead} / 2 ))
 
-declare -i horizontal_units=$(tput cols)
-declare -i vertical_units=$(tput lines)
-
 padding=''
-for ((i=0; i<$(( $horizontal_units / 2 - $title_leng )); i++)); do padding+=' '; done
+for ((i=0; i<$(( $horizontal_middle - $title_leng )); i++)); do padding+=' '; done
 
 title_animation=(
 "
@@ -120,7 +121,7 @@ $padding#########  ###     ###  ########  ###    ### ########## ###    ###
 "
 )
 
-# Options
+# Extra info
 creator="Jamal"
 version=1.0.0
 
@@ -131,46 +132,67 @@ while [ $frame -lt "${#title_animation[@]}" ]; do
     echo "${title_animation[frame]}"
     frame+=1
 
-    sleep 0.5
+    sleep 0.2
 done
 
-sleep 1
+version_text="v: $version"
+ver_len=$(( ${#version_text} / 2 ))
+padding=''
+for ((i=0; i<$(( $horizontal_middle - $ver_len )); i++)); do padding+=' '; done
+
+echo "$padding$version_text"
+sleep 2
+
 
 subtitle="By: Jamal"
 sub_len=$(( ${#subtitle} / 2 ))
 padding=''
-for ((i=0; i<$(( $horizontal_units / 2 - $sub_len )); i++)); do 
-    padding+=' ' 
-done
+for ((i=0; i<$(( $horizontal_middle - $sub_len )); i++)); do padding+=' '; done
 
-echo $padding$subtitle
-
+echo "$padding$subtitle"
+echo
+create_page_break
+echo
+echo
 sleep 1
 
 
-echo $version
-
-#while true; do
-#    clear
 
 
-
-#    centered_title=''
-#    for ((j=0; j<$(( $vertical_units / 2 - $lowering_down )); j++)); do
-#        centered_title+="\n"
-#    done
-
-#    for ((i=0; i<$(( $horizontal_units / 2 )); i++)); do
-#        centered_title+=' '
-#    done
+# Options
+options=(
+"[1] Play"
+"[2] Settings"
+"[3] Exit"
+)
 
 
+for opt in "${options[@]}"; do
+    padding=''
+    opt_len=$(( ${#opt} / 2 ))
+    for ((i=0; i<$(( $horizontal_middle - $opt_len )); i++)); do padding+=' '; done
+    echo "$padding$opt"
+done
 
-#    centered_title+="$title"
-#    echo -e "$centered_title"
-#    sleep 0.5
+create_page_break
 
-#    lowering_down=$(( $lowering_down - 1 ))
-#done
+while true; do
+    declare -i choice
+    read -n 1 -p "Choice: " choice
+    if [[ ! $choice =~ ^[0-9]+$ ]]; then continue; fi
 
-#clear
+    case $choice in
+        1)
+            ./sub/start_game.sh
+            break
+        ;;
+
+        2)
+
+        ;;
+
+        3)
+            break
+        ;;
+    esac
+done
