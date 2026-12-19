@@ -1,8 +1,9 @@
 #!/bin/bash
 export player_char="\e[32m@\e[0m"
 
+
 declare -i health=3
-declare -i read_speed=60
+declare -i read_speed=90
 
 declare -i player_char_x=4
 declare -i player_char_y=4

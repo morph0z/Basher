@@ -74,7 +74,7 @@ create_map () {
                 if [[ $boss_attack_y -gt $(( $hight - 2 )) ]]; then
                     next_attack
                     if [[ $attack_index -gt $number_of_attacks ]]; then
-                        ./game_mechs/perk_picking.sh
+                        echo You Win
                         exit
                     fi
                 fi
@@ -91,6 +91,12 @@ create_map () {
 while true; do
     clear
 
+    if [[ $health -le 0 ]]; then
+        echo Game Over
+        break
+    fi
+
+
     #boss_view
     
     echo 
@@ -104,5 +110,6 @@ while true; do
 
     print_player_data
     player_inputs
+
 done
 
