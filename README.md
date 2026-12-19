@@ -11,6 +11,6 @@ REQUIREMENTS
 DOWNLOAD INSTRUCTIONS
 
 - run ```curl -L https://github.com/morph0z/Basher/releases/download/release/Basher.tar.gz > basher.tar.gz```
-- extract the folder and open ```cd Bump/Basher-release``` then run ```./basher.sh```
+- extract the folder and open ```cd Basher``` then run ```./basher.sh```
 
-- OR use the one line download: ```curl -L https://github.com/morph0z/Basher/archive/refs/tags/release.tar.gz > Basher.tar.gz && tar -xvf Basher.tar.gz --one-top-level && rm Basher.tar.gz && cd Basher/Basher-release && ./basher.sh```
+- OR use the one line download: ```curl -L https://github.com/morph0z/Basher/releases/download/release/Basher.tar.gz > Basher.tar.gz && tar -xvf Basher.tar.gz --one-top-level && rm Basher.tar.gz && cd Basher && ./basher.sh```
